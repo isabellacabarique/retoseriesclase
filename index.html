@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase BONUS · Entiende series sin subtítulos</title>
+<meta name="claude:search" content="Página de horarios de Immersa Academy para la clase BONUS del reto Entiende series sin subtítulos. El estudiante ve los horarios del lunes 21 y martes 22 de diciembre ajustados a su zona horaria, elige una sola sesión y las demás se bloquean. Incluye botón para entrar a Zoom y enlaces para agregar la clase a Google Calendar, Outlook o Apple.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f9fb,#0f1a1d);--card:light-dark(#fff,#16252a);--sub:light-dark(#f8fafb,#1b2d33);--ink:light-dark(#1d2733,#e8f1f3);--muted:light-dark(#6b7480,#9fb0b5);--line:light-dark(#e6ecef,#26393f);--teal:#5ab3c1;--tealDk:light-dark(#3a8f9c,#7fd0dc);--tint:light-dark(#e8f5f8,#173439);--mint:#95ecd6;--grey:light-dark(#8a8f94,#56646a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--card);border-bottom:1px solid var(--line);padding:22px clamp(16px,4vw,40px)}
+header img{height:34px;width:auto;display:block}
+main{max-width:980px;margin:0 auto;padding:44px 16px 64px}
+.hero{text-align:center;margin-bottom:28px}
+.tag{display:inline-block;background:var(--mint);color:#13423a;font-weight:800;font-size:14px;letter-spacing:.04em;padding:5px 14px;border-radius:999px;margin-bottom:14px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+.hero p{margin:4px 0;color:var(--muted);font-size:17px}
+.hero p b{color:var(--ink)}
+</style>
+<header><img src="logo.png" alt="immersa academy"></header>
+<main>
+<section class="hero">
+  <span class="tag">CLASE BONUS</span>
+  <h1>Reto · Entiende series sin subtítulos</h1>
+  <p>Días de clase · 6:00 AM, 8:10 AM y 7:00 PM hora Colombia</p>
+  <p>Las horas ya están ajustadas a <b>tu zona horaria</b>.</p>
+</section>
+
+<style>
+.note{display:flex;gap:16px;align-items:center;background:var(--tint);border:1px solid color-mix(in srgb,var(--teal) 30%,transparent);border-radius:18px;padding:18px 22px;margin-bottom:22px}
+.note .ic{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--teal);display:grid;place-items:center;color:var(--tealDk)}
+.note h2{margin:0 0 2px;font-size:19px}
+.note p{margin:0;color:var(--muted)}
+.note p b{color:var(--ink)}
+</style>
+<div class="note" id="note">
+  <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></div>
+  <div><h2 id="noteT">Tú eliges tu sesión</h2><p id="noteP">Hay seis horarios disponibles para la clase BONUS. Puedes unirte a <b>solo una</b>. ¿Cuál te queda mejor?</p></div>
+</div>
+
+<style>
+.day{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;gap:28px;margin-bottom:22px}
+.day.next{border:2px solid var(--teal)}
+.date{flex:none;width:112px;height:112px;border-radius:18px;background:var(--grey);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.day.next .date{background:var(--mint);color:#13312b}
+.date b{font-size:44px;line-height:1;font-weight:700}
+.date span{font-size:18px;letter-spacing:.08em;margin-top:6px}
+.body{flex:1}
+.dh{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:2px 0 14px}
+.dh h3{margin:0;font-size:24px;font-weight:700}
+.pill{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--tealDk);background:var(--tint);border:1px solid color-mix(in srgb,var(--teal) 35%,transparent);padding:5px 14px;border-radius:999px}
+.slot{background:var(--sub);border:1px solid var(--line);border-radius:14px;padding:18px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-top:12px}
+.slot .lbl{font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--tealDk)}
+.slot .t{font-size:clamp(20px,3vw,26px);font-weight:600;white-space:nowrap}
+.slot .t small{font-size:16px;font-weight:400;color:var(--muted)}
+.act{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 24px;border:0;border-radius:10px;background:var(--teal);color:#fff;font:600 18px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#4aa3b1}
+.cal{font-size:15px;color:var(--muted)}
+.cal a{color:var(--tealDk);margin-left:10px;padding:6px 0}
+.slot.mine{background:var(--tint);border:2px solid var(--teal)}
+.slot.mine .lbl::before{content:"✓ "}
+.slot.off{opacity:.55;padding-block:14px}
+.slot.off .t{font-size:clamp(18px,2.6vw,22px)}
+.off .why{color:var(--muted);font-size:15px}
+.off .why button{background:none;border:0;color:var(--tealDk);font:inherit;text-decoration:underline;cursor:pointer;padding:8px 0 8px 12px}
+.slot.past .why{font-weight:600}
+.unlock{opacity:1!important}
+@media(max-width:640px){.day{flex-direction:column;gap:16px;padding:20px}.date{width:84px;height:84px}.date b{font-size:34px}.date span{font-size:15px}.slot{padding:16px}.btn{width:100%;justify-content:center}.act{width:100%}}
+</style>
+<div id="days"></div>
+
+<style>
+.foot{text-align:center;color:var(--muted);font-size:14px;margin-top:30px}
+</style>
+<p class="foot">Cada sesión dura 1 hora.</p>
+</main>
+
+<script>
+{
+/* ===== CONFIGURA AQUÍ =====
+   Pega el enlace de Zoom de cada sesión (o el mismo enlace en todas). */
+const ZOOM = {
+  'lun-0600': 'https://us06web.zoom.us/j/2475816106',
+  'lun-0810': 'https://us06web.zoom.us/j/2475816106',
+  'lun-1900': 'https://us06web.zoom.us/j/2475816106',
+  'mar-0600': 'https://us06web.zoom.us/j/2475816106',
+  'mar-0810': 'https://us06web.zoom.us/j/2475816106',
+  'mar-1900': 'https://us06web.zoom.us/j/2475816106'
+};
+const FILES = {'lun-0600':'lunes-21-dic-6-00am','lun-0810':'lunes-21-dic-8-10am','lun-1900':'lunes-21-dic-7-00pm','mar-0600':'martes-22-dic-6-00am','mar-0810':'martes-22-dic-8-10am','mar-1900':'martes-22-dic-7-00pm'};
+const TITLE = 'Clase BONUS · Reto Entiende series sin subtítulos';
+const MINUTES = 60;
+const KEY = 'immersa-bonus-entiende-series';
+
+/* Hora Colombia = UTC-5 (sin horario de verano) */
+const co = (y,m,d,h,mi) => new Date(Date.UTC(y,m-1,d,h+5,mi));
+const DAYS = [
+  {name:'Lunes', d:21, slots:[['lun-0600',co(2026,12,21,6,0)],['lun-0810',co(2026,12,21,8,10)],['lun-1900',co(2026,12,21,19,0)]]},
+  {name:'Martes', d:22, slots:[['mar-0600',co(2026,12,22,6,0)],['mar-0810',co(2026,12,22,8,10)],['mar-1900',co(2026,12,22,19,0)]]}
+];
+
+let mine = null;
+try { mine = localStorage.getItem(KEY); } catch(e) {}
+
+const tf = new Intl.DateTimeFormat('es', {hour:'2-digit', minute:'2-digit', hour12:true});
+const fmt = t => tf.format(t).replace(/\s?a\.?\s?m\.?/i,' AM').replace(/\s?p\.?\s?m\.?/i,' PM').replace(/ /g,' ');
+const gmt = t => {
+  const off = -t.getTimezoneOffset(), s = off<0?'-':'+', a = Math.abs(off);
+  return 'GMT' + s + Math.floor(a/60) + (a%60 ? ':' + String(a%60).padStart(2,'0') : '');
+};
+const localDay = t => new Intl.DateTimeFormat('es',{weekday:'long',day:'numeric'}).format(t);
+const z = t => t.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+const end = t => new Date(t.getTime() + MINUTES*60000);
+
+function cal(id, t){
+  const e = end(t), det = 'Únete por Zoom: ' + ZOOM[id];
+  const g = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(TITLE) +
+    '&dates=' + z(t) + '/' + z(e) + '&details=' + encodeURIComponent(det) + '&location=' + encodeURIComponent(ZOOM[id]);
+  const o = 'https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject=' +
+    encodeURIComponent(TITLE) + '&startdt=' + t.toISOString() + '&enddt=' + e.toISOString() +
+    '&body=' + encodeURIComponent(det) + '&location=' + encodeURIComponent(ZOOM[id]);
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Immersa Academy//Bonus//ES','BEGIN:VEVENT',
+    'UID:' + id + '@immersa-bonus','DTSTAMP:' + z(new Date()),'DTSTART:' + z(t),'DTEND:' + z(e),
+    'SUMMARY:' + TITLE,'DESCRIPTION:' + det,'LOCATION:' + ZOOM[id],'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a = 'ics/clase-bonus-' + FILES[id] + '.ics';
+  return `<div class="cal">Calendario: <a href="${g}" target="_blank" rel="noopener">Google</a><a href="${o}" target="_blank" rel="noopener">Outlook</a><a href="${a}">Apple</a></div>`;
+}
+
+function render(){
+  const now = Date.now();
+  const nextIdx = DAYS.findIndex(day => day.slots.some(([,t]) => end(t).getTime() > now));
+  const all = DAYS.flatMap(d => d.slots);
+  if (mine && !all.some(([id]) => id === mine)) mine = null;
+
+  document.getElementById('days').innerHTML = DAYS.map((day, i) => {
+    const hasMine = day.slots.some(([id]) => id === mine);
+    const head = mine ? (hasMine ? 'ya elegiste tu horario' : 'no disponible') : 'elige un horario';
+    const slots = day.slots.map(([id, t], j) => {
+      const time = `${fmt(t)} – ${fmt(end(t))} <small>(${gmt(t)})</small>`;
+      const shift = t.getDate() !== day.d
+        ? `<div class="cal">En tu zona horaria: ${localDay(t)}</div>` : '';
+      const past = end(t).getTime() <= now;
+      if (id === mine) {
+        return `<div class="slot mine"><div><div class="lbl">ELEGISTE ESTE HORARIO</div><div class="t">${time}</div>${shift}</div>
+          <div class="act"><a class="btn" href="${ZOOM[id]}" target="_blank" rel="noopener">${icon}Entrar a mi sesión</a>${cal(id,t)}</div></div>`;
+      }
+      if (past) {
+        return `<div class="slot off past"><div><div class="lbl">HORARIO ${j+1}</div><div class="t">${time}</div></div><div class="why">Sesión finalizada</div></div>`;
+      }
+      if (mine) {
+        return `<div class="slot off"><div><div class="lbl">HORARIO ${j+1}</div><div class="t">${time}</div></div>
+          <div class="why">Ya elegiste tu sesión <button type="button" data-change>Cambiar de horario</button></div></div>`;
+      }
+      return `<div class="slot"><div><div class="lbl">HORARIO ${j+1}</div><div class="t">${time}</div>${shift}</div>
+        <div class="act"><a class="btn" href="${ZOOM[id]}" target="_blank" rel="noopener" data-pick="${id}">${icon}Unirme a este horario</a>${cal(id,t)}</div></div>`;
+    }).join('');
+    return `<article class="day${i === nextIdx ? ' next' : ''}">
+      <div class="date"><b>${day.d}</b><span>DIC</span></div>
+      <div class="body"><div class="dh"><h3>${day.name} · ${head}</h3>${i === nextIdx ? '<span class="pill">PRÓXIMA CLASE</span>' : ''}</div>${slots}</div>
+    </article>`;
+  }).join('');
+
+  const t = mine && all.find(([id]) => id === mine)[1];
+  document.getElementById('noteT').textContent = mine ? '¡Listo! Ya tienes tu lugar' : 'Tú eliges tu sesión';
+  document.getElementById('noteP').innerHTML = mine
+    ? `Elegiste el <b>${DAYS.find(d => d.slots.some(([id]) => id === mine)).name.toLowerCase()} a las ${fmt(t)}</b>. Los demás horarios quedaron bloqueados. Agrégala a tu calendario para no olvidarla.`
+    : 'Hay seis horarios disponibles para la clase BONUS. Puedes unirte a <b>solo una</b>. ¿Cuál te queda mejor?';
+}
+
+const icon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+
+document.getElementById('days').addEventListener('click', ev => {
+  const pick = ev.target.closest('[data-pick]');
+  if (pick) {
+    mine = pick.dataset.pick;
+    try { localStorage.setItem(KEY, mine); } catch(e) {}
+    setTimeout(render, 0);
+    return;
+  }
+  if (ev.target.closest('[data-change]')) {
+    mine = null;
+    try { localStorage.removeItem(KEY); } catch(e) {}
+    render();
+  }
+});
+
+
+render();
+}
+</script>
+</body>
+</html>
